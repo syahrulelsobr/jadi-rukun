@@ -202,19 +202,26 @@ async function digestHex(value) {
 }
 
 async function hashPassword(password, salt = randomSalt(), iterations = 310000) {
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(password),
-    'PBKDF2',
-    false,
-    ['deriveBits'],
-  );
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: decodeBase64Url(salt), iterations },
-    key,
-    256,
-  );
-  return `pbkdf2$${iterations}$${salt}$${encodeBase64Url(bits)}`;
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      encoder.encode(password),
+      'PBKDF2',
+      false,
+      ['deriveBits'],
+    );
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: decodeBase64Url(salt), iterations },
+      key,
+      256,
+    );
+    return `pbkdf2$${iterations}$${salt}$${encodeBase64Url(bits)}`;
+  } catch (error) {
+    const name = error instanceof Error ? error.name : typeof error;
+    const message = error instanceof Error ? error.message : String(error);
+    console.error('Password hashing failed', name, message);
+    throw error;
+  }
 }
 
 async function verifyPassword(password, encoded) {
