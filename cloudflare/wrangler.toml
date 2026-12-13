@@ -5,7 +5,7 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "jadi-rukun-db"
-database_id = "00000000-0000-0000-0000-000000000001"
+database_id = "3da264e0-0eb4-438d-b13c-179c40a487be"
 migrations_dir = "migrations"
 
 [vars]

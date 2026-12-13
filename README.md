@@ -1,4 +1,4 @@
-# Paguyuban Jadi Rukun
+# jadi-rukun - Paguyuban Jadi Rukun
 
 Aplikasi Flutter web dan Android untuk mengelola anggota serta keuangan
 Paguyuban Jadi Rukun.
