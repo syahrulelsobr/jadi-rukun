@@ -201,7 +201,7 @@ async function digestHex(value) {
     .join('');
 }
 
-async function hashPassword(password, salt = randomSalt(), iterations = 310000) {
+async function hashPassword(password, salt = randomSalt(), iterations = 100000) {
   try {
     const key = await crypto.subtle.importKey(
       'raw',
