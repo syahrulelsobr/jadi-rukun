@@ -38,7 +38,14 @@ jobs:
       - name: Test and analyze Flutter app
         run: |
           flutter test
-          flutter analyze
+          flutter analyze lib test
+
+      - name: Analyze and verify Dart backend
+        working-directory: server
+        run: |
+          dart pub get
+          dart analyze bin/server.dart tool/verify_cloudflare_schema.dart
+          dart run tool/verify_cloudflare_schema.dart
 
       - name: Build Flutter web
         env:

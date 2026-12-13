@@ -158,13 +158,6 @@ class _DashboardAppShellState extends State<DashboardAppShell> {
           description:
               'Konfigurasi periode iuran, nominal, alokasi pos, dan hak akses sistem.',
         );
-      default:
-        return const ComingSoonPage(
-          icon: Icons.description_outlined,
-          title: 'Modul berikutnya',
-          description:
-              'Fitur transaksi ini sudah dirancang di PRD dan siap diimplementasikan setelah layanan keuangan inti.',
-        );
     }
   }
 
