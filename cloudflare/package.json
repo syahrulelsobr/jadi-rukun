@@ -1,0 +1,15 @@
+{
+  "name": "jadi-rukun-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply jadi-rukun-db --local",
+    "db:remote": "wrangler d1 migrations apply jadi-rukun-db --remote",
+    "test:smoke": "node test/smoke_test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

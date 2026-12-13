@@ -1,0 +1,3 @@
+BOOTSTRAP_ADMIN_EMAIL=replace-with-admin-email
+BOOTSTRAP_ADMIN_NAME=replace-with-admin-name
+BOOTSTRAP_ADMIN_PASSWORD=replace-with-a-random-password-of-at-least-12-characters

@@ -1,0 +1,12 @@
+name = "jadi-rukun-api"
+main = "worker/src/index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jadi-rukun-db"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+
+[vars]
+ALLOWED_ORIGINS = "https://jadi-rukun.pages.dev,http://localhost:5000,http://127.0.0.1:5000"
